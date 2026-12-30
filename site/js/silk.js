@@ -113,7 +113,14 @@ function resize() {
   camera.fov = narrow ? 28 : 22; camera.updateProjectionMatrix();
   const vh = 2 * Math.tan(camera.fov * Math.PI / 360) * CAM.distanceTo(LOOK), vw = vh * camera.aspect;
   rig.userData.s = Math.min(vh * .44 / 2.9, vw * (narrow ? .68 : .4) / 2.9);
-  camera.position.copy(CAM); camera.lookAt(LOOK);
+  camera.position.copy(CAM); camera.lookAt(LOOK); base = rig.userData.s; fitPhone();
+}
+// phones: the device sits in the space between the name and the words, whatever the height of the screen
+let base = 1, lift = 0, ready = false; const phone = matchMedia('(max-width:760px) and (orientation:portrait)');
+function fitPhone() {
+  if (!ready) return; rig.userData.s = base; lift = 0; camera.clearViewOffset(); if (!phone.matches) return;
+  const r = hero.getBoundingClientRect(), a = document.getElementById('heroWord').getBoundingClientRect(), b = hero.querySelector('.hero__say').getBoundingClientRect(), top = a.bottom - r.top + 6, bot = b.top - r.top - 26; let d = window.__heroDev(); rig.userData.s = base * Math.min(1.12, (bot - top) / d.size); d = window.__heroDev();
+  lift = d.y - (top + bot) / 2; hero.style.setProperty('--say', Math.round(bot + 26) + 'px'); camera.setViewOffset(Wpx, Hpx, 0, lift, Wpx, Hpx);
 }
 resize(); addEventListener('resize', resize);
 
@@ -200,8 +207,9 @@ function frame() {
   placeLock(s);
 }
 // where the sprite sits on screen, in px: centre and size. The take is drawn over it at the same scale.
-window.__heroDev = () => { const s = rig.userData.s, p = (x, y) => { const v = new THREE.Vector3(x, y + REST * s, 0).project(cam0); return [(v.x + 1) / 2 * Wpx, (1 - v.y) / 2 * Hpx]; }; cam0.fov = camera.fov; cam0.aspect = camera.aspect; cam0.updateProjectionMatrix(); cam0.position.copy(CAM); cam0.lookAt(LOOK); cam0.updateMatrixWorld(); const h = SZ * s / 2, c = p(0, 0), a = p(0, h), b = p(0, -h); return { x: c[0], y: (a[1] + b[1]) / 2, size: b[1] - a[1] }; };
+window.__heroDev = () => { const s = rig.userData.s, p = (x, y) => { const v = new THREE.Vector3(x, y + REST * s, 0).project(cam0); return [(v.x + 1) / 2 * Wpx, (1 - v.y) / 2 * Hpx]; }; cam0.fov = camera.fov; cam0.aspect = camera.aspect; cam0.updateProjectionMatrix(); cam0.position.copy(CAM); cam0.lookAt(LOOK); cam0.updateMatrixWorld(); const h = SZ * s / 2, c = p(0, 0), a = p(0, h), b = p(0, -h); return { x: c[0], y: (a[1] + b[1]) / 2 - lift, size: b[1] - a[1] }; };
 const cam0 = new THREE.PerspectiveCamera(22, 1, .1, 120);
+ready = true; fitPhone(); document.fonts && document.fonts.ready.then(() => setTimeout(() => { fitPhone(); dispatchEvent(new Event('herofit')); }, 60));
 const lockEl = document.querySelector('.hero__lock'), pv = new THREE.Vector3();
 let lockKey = '';
 function placeLock(s) {

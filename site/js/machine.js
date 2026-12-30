@@ -11,6 +11,7 @@
   const KEY = [[ON, 0], [.8, 74], [1.9, 91]];
   const toFrame = s => { if (reduce) s = Math.max(s, .8); if (s <= KEY[0][0]) return 0; for (let i = 1; i < KEY.length; i++) if (s < KEY[i][0]) { const [a, fa] = KEY[i - 1], [b, fb] = KEY[i], t = (s - a) / (b - a); return mix(fa, fb, t); } return N - 1; };
 
+  const openEl = document.getElementById('open');
   let W = 1, H = 1, D = 1, tall = false, short = false, cur = 0, dirty = true, drawn = '';
   const px = () => Math.min(devicePixelRatio, 2) * Math.max(innerWidth, innerHeight * .8);
   const seq = new LLSeq(window.__LLDEV || (px() > 1300 && !(navigator.connection || {}).saveData) ? 'mc' : 'ms', N, 12);
@@ -25,9 +26,12 @@
   const fit = (w, u, v, x, y) => ({ w, x: x - u * w, y: y - v * w / AR });
   // on wide screens the open machine fills the space right of the text column, whatever the window's width
   const beside = () => { const n = document.getElementById('notes'), a = n.offsetLeft + n.offsetWidth + 34, b = W - n.offsetLeft, w = Math.min((b - a) / .775, H * 1.42); return fit(w, .5365, .5, (a + b) / 2, H * .575); };
+  // phones: the picture fills the space between the heading and the step under it
+  const phone = matchMedia('(max-width:760px) and (orientation:portrait)');
+  const between = () => { const h = openEl.querySelector('.h2'), n = document.getElementById('notes'), a = h.offsetTop + h.offsetHeight, b = n.offsetTop, w = Math.min(W * 1.17, (b - a) * 1.95); return fit(w, .54, .5, W / 2, (a + b) / 2); };
   const L = {
     hero: () => { const d = window.__heroDev && window.__heroDev(); if (!d) return L.open(); return fit(d.size * 5.7 / 2.963, .5, .5, d.x + hero.getBoundingClientRect().left, d.y + (parseFloat(getComputedStyle(hero).top) || 0)); },
-    open: () => tall ? fit(Math.min(W * 1.2, H * .84), .54, .5, W / 2, H * (W > 600 ? .43 : .385)) : short ? fit(Math.min(W * .62, H * 1.7), .54, .5, W * .68, H * .5) : beside(),
+    open: () => phone.matches ? between() : tall ? fit(Math.min(W * 1.2, H * .84), .54, .5, W / 2, H * (W > 600 ? .43 : .385)) : short ? fit(Math.min(W * .62, H * 1.7), .54, .5, W * .68, H * .5) : beside(),
   };
   const box = s => { const a = L.hero(), b = L.open(), t = reduce ? 1 : ss(ON, .74, s), m = k => mix(a[k], b[k], t), w = m('w'); return { x: m('x'), y: m('y'), w, h: w / AR }; };
 
@@ -39,7 +43,7 @@
   function lay() { pin4(box(1)); }
 
   size(); addEventListener('resize', size); document.fonts && document.fonts.ready.then(size);
-  const openEl = document.getElementById('open'), vh = () => pin.clientHeight || innerHeight;
+  const vh = () => pin.clientHeight || innerHeight;
   LLLoop(sec, dt => {
     const s = clamp(-sec.getBoundingClientRect().top / vh(), 0, 9), tf = toFrame(s);
     cur += (tf - cur) * (reduce ? 1 : Math.min(1, dt * 11)); if (Math.abs(tf - cur) < .03) cur = tf;
@@ -47,7 +51,7 @@
     // hand-over: the take fades up exactly over the live device, then the live one goes
     const a = !im ? 0 : reduce ? 1 : ss(ON - .05, ON, s); window.__machineOn = a >= 1; cv.style.opacity = a;
     if (hero && !reduce) { const h = 1 - ss(ON + .02, .62, s); hero.style.opacity = im ? h : 1 - ss(.5, 1, s); hero.classList.toggle('is-gone', h <= .001); }
-    openEl.classList.toggle('is-on', reduce || s > .66); sec.classList.toggle('is-notes', reduce || s > .78); show(over >= 0 ? over : clamp(Math.floor((s - FROM) / EACH), 0, 3)); sec.style.setProperty('--n', clamp((s - FROM) / EACH - Math.max(0, act), 0, 1).toFixed(3));
+    openEl.classList.toggle('is-on', reduce || s > (phone.matches ? .4 : .66)); sec.classList.toggle('is-notes', reduce || s > (phone.matches ? .6 : .78)); show(over >= 0 ? over : clamp(Math.floor((s - FROM) / EACH), 0, 3)); sec.style.setProperty('--n', clamp((s - FROM) / EACH - Math.max(0, act), 0, 1).toFixed(3));
     if (!live) return;
     const id = key + ':' + s.toFixed(4); if (id === drawn && !dirty) return; drawn = id; dirty = false;
     const b = box(s); g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); g.imageSmoothingQuality = 'high'; g.drawImage(im, b.x, b.y, b.w, b.h); if (key >= 50) LLFeather(g, b.x, b.y, b.w, b.h); pin4(b);
