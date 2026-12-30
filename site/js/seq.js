@@ -13,7 +13,7 @@ window.LLSeq = class {
     for (const s of [24, 8, 4, 2, 1].filter(s => s >= this.step)) for (let i = 0; i < this.n; i += s) if (!seen.has(i)) { seen.add(i); order.push(i); }
     if (!seen.has(this.n - 1) && (this.n - 1) % this.step === 0) order.splice(4, 0, this.n - 1);
     let k = 0; const next = async () => {
-      while (k < order.length) { const f = order[k++]; try { const r = await fetch(this.url(f)); if (!r.ok) continue; this.blobs[f] = await r.blob(); if (Math.abs(f - this.f) <= this.win) this.want(f); } catch (e) { /* a missing frame falls back to its neighbour */ } }
+      while (k < order.length) { while (window.LLHold && LLHold()) await new Promise(r => setTimeout(r, 200)); const f = order[k++]; if (f === undefined) return; try { const r = await fetch(this.url(f), { priority: k < 14 ? 'auto' : 'low' }); if (!r.ok) continue; this.blobs[f] = await r.blob(); if (Math.abs(f - this.f) <= this.win) this.want(f); } catch (e) { /* a missing frame falls back to its neighbour */ } }
     };
     for (let i = 0; i < 6; i++) next();
   }

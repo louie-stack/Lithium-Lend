@@ -357,3 +357,5 @@ html[data-net=mainnet] .end .btn--line{background:var(--paper);color:var(--ink);
 button.btn{border:0;font-family:inherit}
 @media (max-height:500px) and (orientation:landscape){.hero__say{left:auto;right:var(--e);text-align:right}}
 button{font-family:inherit}
+/* the film is still arriving: the play button breathes */
+@keyframes hWait{50%{opacity:.45}}.is-wait #howPlay i{animation:hWait 1s infinite}

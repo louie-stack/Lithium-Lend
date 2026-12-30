@@ -25,12 +25,16 @@ const rig = new THREE.Group(); scene.add(rig);
 /* ---------------- frames ---------------- */
 const sets = { lit: [], off: [], glow: [], flit: [], foff: [], fglow: [] };
 const tex = () => { const t = new THREE.Texture(); t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; return t; };
-function load(k, f) {
-  if (sets[k][f]) return sets[k][f].p;
+// forty at a time, in order; a frame that is on screen now goes first, and the film goes before all of them (LLHold in js/how.js)
+const line = []; let busy = 0;
+const send = e => { if (e.sent) return; e.sent = true; busy++; const done = () => { busy--; pump(); }; e.p.then(done); e.img.src = e.url; };
+function pump() { if (window.LLHold && LLHold()) { setTimeout(pump, 200); return; } while (busy < 40 && line.length) send(line.shift()); }
+function load(k, f, now) {
+  if (sets[k][f]) { if (now) send(sets[k][f]); return sets[k][f].p; }
   const img = new Image(); img.decoding = 'async';
   const e = { img, ok: false };
   e.p = new Promise(r => { img.onload = () => { e.ok = true; r(); }; img.onerror = () => r(); });
-  img.src = src(k, f); sets[k][f] = e; return e.p;
+  e.url = src(k, f); sets[k][f] = e; if (now) send(e); else { line.push(e); pump(); } return e.p;
 }
 // texture slots: each holds one frame of one set; only re-uploaded when its frame changes
 const slot = () => ({ t: tex(), f: -1 });
@@ -182,7 +186,7 @@ function frame() {
   let p = fi >= 0 && fi < NF ? 'f' : '', f = p ? fi : Math.round(frameOf(yaw)) % N;
   if (p && !(sets.flit[f] && sets.flit[f].ok)) { p = ''; f = Math.round(frameOf(yaw)) % N; }
   const key = p + f;
-  if (key !== lastF) { lastF = key; load(p + 'lit', f); load(p + 'glow', f); }
+  if (key !== lastF) { lastF = key; load(p + 'lit', f, true); load(p + 'glow', f, true); }
   const okL = bind(S.lit, p + 'lit', f);
   bind(S.glow, p + 'glow', f);
   if (L < 1) bind(S.off, p + 'off', f) || bind(S.off, 'off', Math.round(frameOf(yaw)) % N);

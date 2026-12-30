@@ -11,8 +11,8 @@
   D.ch.forEach(([id, t, name], i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<i></i><span>${name}</span>`; b.setAttribute('aria-label', `${name}, starts at ${mmss(t)}`); li.style.flexGrow = ((D.ch[i + 1] || [0, D.end])[1] - t).toFixed(1); li.append(b); list.append(li); b.addEventListener('click', () => { touched = true; seek(t + .02); }); });
   const lis = [...list.children], tell = kind => dispatchEvent(new CustomEvent('how', { detail: { kind, ch: D.ch[at(v.currentTime || 0)][0], paused: v.paused, t: v.currentTime } }));
   const go = () => { load(); return v.play().catch(() => {}); };
-  const seek = t => { wants = true; load(); const f = () => { v.currentTime = t; go(); }; v.readyState ? f() : v.addEventListener('loadedmetadata', f, { once: true }); };
-  const toggle = () => { touched = true; if (v.paused) { wants = true; if (v.ended) v.currentTime = 0; go(); } else { wants = false; v.pause(); tell('pause'); } };
+  const seek = t => { wants = true; load(); const f = () => { v.currentTime = t; if (wants) go(); }; v.readyState ? f() : v.addEventListener('loadedmetadata', f, { once: true }); };
+  const toggle = () => { touched = true; if (v.paused && !(wants && v.readyState < 2 && loaded)) { wants = true; if (v.ended) v.currentTime = 0; go(); } else { wants = false; v.pause(); state(); tell('pause'); } };
   const sound = on => { v.muted = !on; sec.classList.toggle('has-sound', on); snd.setAttribute('aria-pressed', on); snd.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on'); if (on && !touched) seek(0); touched = touched || on; };
   play.addEventListener('click', toggle); $('howHit').addEventListener('click', toggle); snd.addEventListener('click', () => sound(v.muted));
   $('howGo').addEventListener('click', () => { touched = false; sound(true); });
@@ -28,6 +28,11 @@
     if (i !== last) { last = i; if (sec.classList.contains('has-begun')) tell('chapter'); }
     const k = D.cap.findIndex(c => t >= c[0] && t < c[1]); if (k !== ci) { ci = k; cap.textContent = k < 0 ? '' : D.cap[k][2]; }
   };
+  // someone is waiting for the film: the scroll animations' frames let it through first (js/seq.js)
+  window.LLHold = () => !!seen && loaded && wants && v.readyState < 3 && !v.error;
+  // the start of the film is fetched as soon as the top of the page is in, so it is ready when you jump to it
+  const early = () => setTimeout(() => { if (loaded || (navigator.connection || {}).saveData) return; v.preload = 'metadata'; load(); }, 1200); document.readyState === 'complete' ? early() : addEventListener('load', early, { once: true }); setTimeout(early, 2500);
+  ['waiting', 'stalled', 'seeking', 'loadstart'].forEach(e => v.addEventListener(e, () => sec.classList.toggle('is-wait', wants && v.readyState < 3))); ['playing', 'pause', 'seeked', 'canplay'].forEach(e => v.addEventListener(e, () => sec.classList.remove('is-wait')));
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { v.preload = 'auto'; load(); o.disconnect(); } }, { rootMargin: '120% 0px' }).observe(sec);
   // the controls fade once you leave them alone for a moment, and come back with any movement
   let calm = 0; const root = document.documentElement, wake = () => { calm = 0; root.classList.remove('film-idle'); }; ['pointermove', 'pointerdown', 'keydown'].forEach(e => addEventListener(e, wake, { passive: true }));

@@ -14,7 +14,7 @@
   const openEl = document.getElementById('open');
   let W = 1, H = 1, D = 1, tall = false, short = false, cur = 0, dirty = true, drawn = '';
   const px = () => Math.min(devicePixelRatio, 2) * Math.max(innerWidth, innerHeight * .8);
-  const seq = new LLSeq(window.__LLDEV || (px() > 1300 && !(navigator.connection || {}).saveData) ? 'mc' : 'ms', N, 12);
+  const seq = new LLSeq(window.__LLDEV || (px() > 1300 && innerWidth > 760 && !(navigator.connection || {}).saveData) ? 'mc' : 'ms', N, 12);
   if (seq.key === 'ms') seq.step = 2;
   seq.onframe = () => { dirty = true; };
   const boot = () => { if (window.__cubeReady || boot.t++ > 40) seq.start(); else setTimeout(boot, 100); }; boot.t = 0; boot();
