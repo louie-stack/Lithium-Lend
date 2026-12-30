@@ -237,6 +237,7 @@ const order = [...Array(N).keys()].sort((a, b) => dist(a) - dist(b));
 const first = [], CORE = 14; // what the drop and the landing need: half the turntable and the views round the rest pose
 for (let k = 0; k <= CORE; k++) (k ? [FC - k, FC + k] : [FC]).forEach(f => first.push(load('foff', f), load('flit', f), load('fglow', f)));
 order.filter(f => f % 2 === 0).forEach(f => first.push(load('off', f)));
+let got = 0; first.forEach(q => q.then(() => { window.__cubeP = ++got / first.length; })); // the start-up bar shows this
 Promise.all(first).then(() => {
   window.__cubeReady = true;
   const rest = [];

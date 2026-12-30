@@ -57,7 +57,6 @@
   // boot: a short system start-up, then the object drops onto the floor
   const boot = $('#boot');
   const seen = sessionStorage.getItem('llBoot') === '1';
-  const scramble = (el, txt, dur) => { const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'; const t0 = performance.now(); (function f() { const p = Math.min(1, (performance.now() - t0) / dur); const k = Math.floor(txt.length * p); el.textContent = txt.slice(0, k) + [...txt.slice(k)].map(ch => ch === ' ' || ch === '.' ? ch : A[Math.random() * 36 | 0]).join(''); if (p < 1) requestAnimationFrame(f); })(); };
   const type = (el, txt, dur) => new Promise(res => { let i = 0; const step = dur / txt.length; const id = setInterval(() => { el.textContent = txt.slice(0, ++i); if (i >= txt.length) { clearInterval(id); res(); } }, step); });
   const reveal = () => {
     document.documentElement.classList.add('is-booted');
@@ -68,25 +67,20 @@
     gsap.from('.hero__cta', { opacity: 0, y: 14, duration: 1.2, ease: 'expo.out', delay: 1.25 });
     gsap.from('.hero__fine', { opacity: 0, duration: 1.4, ease: 'power2.out', delay: 1.4 });
   };
-  const runBoot = async () => {
-    if (reduce || seen || !G) { boot.remove(); reveal(); return; }
+  // the start-up is the loader: it runs from the first moment, its bar fills as the hero's pictures arrive, and it leaves as soon as they are in
+  const runBoot = () => {
+    document.documentElement.classList.remove('is-loading');
+    if (reduce || !G) { boot.remove(); reveal(); return; }
+    const t0 = performance.now(), SHORT = seen ? 0 : 1000, LONG = seen ? 2500 : 3600, bars = $$('.boot__bar i'); if (seen) boot.classList.add('is-quiet'); else type($('#bootType'), 'ENTER LITHIUM', 620);
     lenis && lenis.stop();
-    const bars = $$('.boot__bar i'), left = $('#bootLeft');
-    gsap.from('.boot__panel', { opacity: 0, scale: .8, duration: 1.4, ease: 'expo.out', stagger: .15 });
-    gsap.to('.boot__panel--a', { x: 40, y: -18, duration: 3.2, ease: 'none' });
-    gsap.to('.boot__panel--b', { x: -30, y: -24, duration: 3.2, ease: 'none' });
-    gsap.to('.boot__panel--c', { x: -20, y: 14, duration: 3.2, ease: 'none' });
-    scramble(left, 'MAPPING COLLATERAL...', 1600);
-    bars.forEach((b, i) => setTimeout(() => b.classList.add('on'), 300 + i * 150));
-    await type($('#bootType'), 'ENTER LITHIUM', 900);
-    await new Promise(r => setTimeout(r, 1100));
-    sessionStorage.setItem('llBoot', '1');
-    gsap.to(boot, { opacity: 0, duration: .7, ease: 'power2.inOut', onComplete: () => { boot.remove(); lenis && lenis.start(); } });
-    setTimeout(reveal, 250);
+    (function wait() {
+      const t = performance.now() - t0, p = Math.min(window.__cubeReady ? 1 : (window.__cubeP || 0) * .96, SHORT ? t / SHORT : 1); bars.forEach((b, i) => b.classList.toggle('on', i < Math.round(p * bars.length)));
+      if (!(window.__cubeReady && t >= SHORT) && t < LONG) { requestAnimationFrame(wait); return; }
+      sessionStorage.setItem('llBoot', '1'); lenis && lenis.start();
+      gsap.to(boot, { opacity: 0, duration: seen ? .25 : .5, ease: 'power2.inOut', onComplete: () => boot.remove() }); setTimeout(reveal, seen ? 0 : 160);
+    })();
   };
-  // wait for the 3D stage (or 2.5 s) before starting
-  const t0 = performance.now();
-  (function wait() { if (window.__cubeReady || performance.now() - t0 > 2500) { document.documentElement.classList.remove('is-loading'); runBoot(); } else requestAnimationFrame(wait); })();
+  runBoot();
 
   if (!G || reduce) return;
 

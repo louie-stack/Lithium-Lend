@@ -122,26 +122,15 @@ ol,ul{list-style:none}
 .hero__hudl .htag{font-family:var(--mono);font-size:8.5px;line-height:1.3;letter-spacing:.04em;text-transform:uppercase;font-weight:500}
 .hero__fine{position:absolute;left:20px;right:20px;bottom:18px;font-family:var(--mono);font-size:11px;line-height:1.55;letter-spacing:.02em;text-transform:uppercase;color:rgba(42,44,49,.42)}
 /* boot sequence */
-.boot{position:absolute;inset:0;z-index:6;background:#d7dce4;pointer-events:none;font-family:var(--mono);text-transform:uppercase;color:#4a5060}
-.boot__panel{position:absolute;width:258px;height:200px;border:1px solid rgba(255,255,255,.5);border-radius:4px;background:rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(60,70,90,.12),0 0 0 40px rgba(255,255,255,.03)}
-.boot__panel b{position:absolute;left:-1px;top:-28px;height:28px;padding:0 26px 0 12px;display:flex;align-items:center;font-weight:400;font-size:12px;letter-spacing:.04em;color:rgba(255,255,255,.8);background:rgba(160,168,182,.55);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 100%,0 100%)}
-.boot__panel .x{position:absolute;inset:26px 22px 40px;background:linear-gradient(to top right,transparent calc(50% - .5px),rgba(255,255,255,.6) 50%,transparent calc(50% + .5px)),linear-gradient(to top left,transparent calc(50% - .5px),rgba(255,255,255,.6) 50%,transparent calc(50% + .5px))}
-.boot__panel .g{position:absolute;inset:26px 60px 40px;border:1px solid rgba(255,255,255,.5);background:linear-gradient(transparent 32%,rgba(255,255,255,.45) 33%,transparent 34%,transparent 65%,rgba(255,255,255,.45) 66%,transparent 67%)}
-.boot__panel em{position:absolute;left:12px;bottom:10px;font-style:normal;font-size:10px;color:rgba(255,255,255,.75)}
-.boot__panel::after{content:"";position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.35)}
-.boot__panel--a{left:18%;top:39%}
-.boot__panel--b{left:72%;top:64%;transform:scale(.62);transform-origin:0 0}
-.boot__panel--c{left:56%;top:14%;transform:scale(.45);transform-origin:0 0;opacity:.6}
-.boot__left{position:absolute;left:20px;top:50%;font-size:11px;letter-spacing:.04em;transform:translateY(-50%)}
+.boot{position:absolute;inset:0;z-index:6;background:var(--paper);pointer-events:none;font-family:var(--mono);text-transform:uppercase;color:#4a5060}
 .boot__mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;font-size:15px;letter-spacing:.08em;color:#263048;white-space:nowrap}
 .boot__mid .sq{width:9px;height:9px;background:#263048}
 .boot__mid .cur{animation:blink 1s steps(1) infinite;color:var(--azure)}
 @keyframes blink{50%{opacity:0}}
 .boot__bar{position:absolute;left:50%;top:calc(50% + 40px);transform:translateX(-50%);display:flex;gap:2px}
-.boot__bar i{width:4px;height:11px;background:rgba(47,52,64,.25)}
-.boot__bar i.on{background:#263048}
-.boot__right{position:absolute;right:24px;bottom:96px;font-size:9px;line-height:1.35;letter-spacing:.04em;color:rgba(47,52,64,.55);filter:blur(.4px);text-align:left}
-.is-booted .boot{display:none}
+.boot__bar i{width:12px;height:4px;background:rgba(18,26,44,.14);transition:background .2s}
+.boot__bar i.on{background:var(--azure)}.boot.is-quiet>*{opacity:0}
+
 /* nav waits off-stage until you leave the hero */
 .nav{transition:background .5s var(--ease),box-shadow .5s var(--ease),color .4s,transform .7s var(--ease),opacity .5s}
 .nav.is-hero{transform:translate(-50%,-140%);opacity:0;pointer-events:none}
@@ -212,7 +201,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
 @media (max-width:760px){
   .nav{height:54px;top:10px;width:calc(100% - 20px);padding-left:16px} .nav .btn--dark{display:none}
   .hero__word{top:64px} .hero__cta{bottom:126px;padding:0 22px;font-size:11.5px;white-space:nowrap;gap:9px} .hero__cta kbd{padding:4px 10px} .hero__hudl{bottom:84px;left:16px;gap:10px} .hero__hudl .num{margin:0 6px;font-size:17px} .hero__hudl .htag{display:none}
-  .hero__fine{left:16px;right:16px;bottom:14px;font-size:8.5px} .boot__panel--a{left:6%;top:30%;transform:scale(.7);transform-origin:0 0} .boot__panel--b{left:52%;top:66%} .boot__right{display:none}
+  .hero__fine{left:16px;right:16px;bottom:14px;font-size:8.5px}
   .vault__grid{grid-template-columns:1fr}
    
   .curve{padding:16px}
