@@ -23,10 +23,11 @@
     const t = topic(d.ch); if (d.kind === 'in') setTimeout(() => !document.getElementById('howV').paused && once('film', 'I’m Lix. Pause at any time and I’ll explain that part in more detail.', [], 7000), 1800);
     else if (d.kind === 'pause') tip(t.line, t.q.map(ask)); else if (d.kind === 'play' || d.kind === 'chapter') { if (acts.children.length) hush(); } else if (d.kind === 'end') tip('That’s all of it. Want to try some numbers?', [ask('How much can I borrow with 50 zkLTC?'), ask('How do I get started?')]); else if (d.kind === 'out') hush();
   });
+  // where the page leaves no margin beside it, he also steps aside for the ending, and while the film slides in under him
   // he steps aside for his own section, but not while the film is still on screen (on phones the two overlap)
   const place = () => {
     if (phone.matches) { const r = el.getBoundingClientRect(); on = r.top < innerHeight && r.bottom > 0; el.classList.remove('is-away', 'on-film'); return; }
-    const H = innerHeight, r = lix.getBoundingClientRect(), f = document.getElementById('howF').getBoundingClientRect(); on = scrollY > H * .8; const away = r.top < H * .8 && r.bottom > H * .3 && f.bottom < H * .6, foot = document.querySelector('.foot').getBoundingClientRect().top < H * .82;
+    const H = innerHeight, r = lix.getBoundingClientRect(), f = document.getElementById('howF').getBoundingClientRect(); on = scrollY > H * .8; const room = (innerWidth - f.width) / 2 > 112, away = r.top < H * .8 && r.bottom > H * .3 && f.bottom < H * .6 || !room && (end.getBoundingClientRect().top < H - 60 || f.top < H - 20 && f.top > H * .4), foot = document.querySelector('.foot').getBoundingClientRect().top < H * .82;
     el.classList.toggle('is-in', on); el.classList.toggle('is-away', away); if (away || !on || foot) hush(); // over the film he stands clear of its controls, and so does his bubble (on portrait screens the controls sit below the picture, so nothing moves)
     const c = bar.getBoundingClientRect(), over = c.top < vid.getBoundingClientRect().bottom - 10 && c.right > innerWidth - 340 && c.top < H && c.bottom > H - 320, at = over && c.bottom > H - 100 && f.top < H * .5, base = H - c.top + 8;
     el.classList.toggle('on-film', at); el.style.setProperty('--lift', base + 'px'); el.style.setProperty('--tip', (over && !at ? Math.max(0, base - (H <= 500 ? 96 : 122)) : 0) + 'px');

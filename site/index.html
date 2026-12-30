@@ -178,6 +178,21 @@
           <form class="lix__f" id="lixForm"><input id="lixIn" type="text" maxlength="300" autocomplete="off" aria-label="Ask Lix a question" placeholder="How much can I borrow with 50 LTC?"><button type="submit" aria-label="Ask"><svg><use href="#arr"/></svg></button></form>
         </div>
       </div>
+      <section class="loan2" id="loan" aria-labelledby="loanH">
+        <h3 class="lix__h" id="loanH">Work out a loan</h3>
+        <div class="loan2__in">
+          <label class="loan2__s"><span>Litecoin you lock</span><b id="loanCo"></b><input type="range" id="loanC" min="5" max="500" step="5" value="100"><small id="loanW"></small></label>
+          <label class="loan2__s"><span>USDC you borrow</span><b id="loanDo"></b><input type="range" id="loanD" min="0" max="1000" step="5"><small id="loanM"></small></label>
+        </div>
+        <div class="loan2__out">
+          <div class="loan2__g"><p><span>Share of its value you borrow</span><b id="loanL"></b></p>
+            <div class="loan2__bar" aria-hidden="true"><i></i><em style="left:60%"></em><em style="left:70%"></em></div>
+            <div class="loan2__k" aria-hidden="true"><span style="left:60%">60% limit</span><span style="left:70%">70% liquidation</span></div></div>
+          <dl><div><dt>Can be liquidated below</dt><dd id="loanP"></dd></div><div><dt>That is a price fall of</dt><dd id="loanF"></dd></div></dl>
+        </div>
+        <p class="loan2__n">An example at $43.23 per Litecoin. Interest adds to a loan over time.</p>
+        <button type="button" class="loan2__a" id="loanAsk">Ask Lix about this loan<svg aria-hidden="true"><use href="#arr"/></svg></button>
+      </section>
       <div class="faq">
         <h3 class="lix__h">Frequently asked questions</h3>
         <div class="faq__list">
@@ -245,6 +260,7 @@
 <script src="js/lixdocs.js"></script>
 <script src="js/lixchat.js"></script>
 <script src="js/lixlook.js"></script>
+<script src="js/loan.js"></script>
 <script src="js/howdata.js"></script>
 <script src="js/how.js"></script>
 <script src="js/lixdock.js"></script>

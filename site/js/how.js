@@ -31,7 +31,7 @@
   // someone is waiting for the film: the scroll animations' frames let it through first (js/seq.js)
   window.LLHold = () => !!seen && loaded && wants && v.readyState < 3 && !v.error;
   // the start of the film is fetched as soon as the top of the page is in, so it is ready when you jump to it
-  const early = () => setTimeout(() => { if (loaded || (navigator.connection || {}).saveData) return; v.preload = 'metadata'; load(); }, 1200); document.readyState === 'complete' ? early() : addEventListener('load', early, { once: true }); setTimeout(early, 2500);
+  const early = () => setTimeout(() => { if (!window.__cubeReady && performance.now() < 6000 && !loaded) { early(); return; } if (loaded || (navigator.connection || {}).saveData) return; v.preload = 'metadata'; load(); }, 600); document.readyState === 'complete' ? early() : addEventListener('load', early, { once: true }); setTimeout(early, 2500);
   ['waiting', 'stalled', 'seeking', 'loadstart'].forEach(e => v.addEventListener(e, () => sec.classList.toggle('is-wait', wants && v.readyState < 3))); ['playing', 'pause', 'seeked', 'canplay'].forEach(e => v.addEventListener(e, () => sec.classList.remove('is-wait')));
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { v.preload = 'auto'; load(); o.disconnect(); } }, { rootMargin: '120% 0px' }).observe(sec);
   // the controls fade once you leave them alone for a moment, and come back with any movement

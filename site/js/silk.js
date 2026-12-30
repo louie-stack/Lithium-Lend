@@ -45,6 +45,9 @@ function bind(s, k, f) {
   s.t.image = e.img; s.t.needsUpdate = true; s.f = id; return true;
 }
 
+// the turntable arrives every other frame first: until the ones between are in, use the neighbour
+const near1 = f => bind(S.off, 'off', f) || bind(S.off, 'off', (f + 1) % N) || bind(S.off, 'off', (f + N - 1) % N);
+
 /* ---------------- device sprite, its reflection and its bloom ---------------- */
 // render camera: 85 mm on 36 mm at 7 m frames 2.963 m; the device is 1.77 m tall = 2.6 stage units
 const SZ = 2.963 * (2.6 / 1.77);
@@ -186,10 +189,11 @@ function frame() {
   let p = fi >= 0 && fi < NF ? 'f' : '', f = p ? fi : Math.round(frameOf(yaw)) % N;
   if (p && !(sets.flit[f] && sets.flit[f].ok)) { p = ''; f = Math.round(frameOf(yaw)) % N; }
   const key = p + f;
-  if (key !== lastF) { lastF = key; load(p + 'lit', f, true); load(p + 'glow', f, true); }
+  // while it falls it is powered down, so the lit frames it spins past are not asked for
+  if (key !== lastF && (L > 0 || state.phase === 'idle')) { lastF = key; load(p + 'lit', f, true); load(p + 'glow', f, true); }
   const okL = bind(S.lit, p + 'lit', f);
   bind(S.glow, p + 'glow', f);
-  if (L < 1) bind(S.off, p + 'off', f) || bind(S.off, 'off', Math.round(frameOf(yaw)) % N);
+  if (L < 1) bind(S.off, p + 'off', f) || near1(Math.round(frameOf(yaw)) % N);
   devU.uLit.value = okL ? L : 0;
   devU.uT.value = T; devU.uWob.value = wob;
   glowU.uK.value = L * pulse * .42 + surge * surge * .6;
@@ -230,14 +234,14 @@ function placeLock(s) {
 const fRest = Math.round(frameOf(YAW0));
 const dist = f => Math.min(Math.abs(f - fRest), N - Math.abs(f - fRest));
 const order = [...Array(N).keys()].sort((a, b) => dist(a) - dist(b));
-const first = [];
-for (let f = 0; f < N; f++) first.push(load('off', f));
-for (let f = FC - 30; f <= FC + 30; f++) { first.push(load('flit', f)); first.push(load('foff', f)); first.push(load('fglow', f)); }
+const first = [], CORE = 14; // what the drop and the landing need: half the turntable and the views round the rest pose
+for (let k = 0; k <= CORE; k++) (k ? [FC - k, FC + k] : [FC]).forEach(f => first.push(load('foff', f), load('flit', f), load('fglow', f)));
+order.filter(f => f % 2 === 0).forEach(f => first.push(load('off', f)));
 Promise.all(first).then(() => {
   window.__cubeReady = true;
   const rest = [];
-  for (let k = 31; k <= FC; k++) [FC - k, FC + k].forEach(f => rest.push(['flit', f], ['fglow', f], ['foff', f]));
-  order.forEach(f => rest.push(['lit', f], ['glow', f]));
+  for (let k = CORE + 1; k <= FC; k++) [FC - k, FC + k].forEach(f => rest.push(['flit', f], ['fglow', f], ['foff', f]));
+  order.forEach(f => rest.push(['off', f], ['lit', f], ['glow', f]));
   rest.forEach(([k, f], i) => setTimeout(() => load(k, f), i * 12));
 });
 if (reduce) { y = REST; state.spin = 0; }
