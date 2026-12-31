@@ -18,7 +18,7 @@
   const setMenu = open => { nav.classList.toggle('is-open', open); sheet.classList.toggle('is-open', open); menuBtn.setAttribute('aria-expanded', open); sheet.setAttribute('aria-hidden', !open); sheet.inert = !open; lenis && (open ? lenis.stop() : lenis.start()); };
   sheet.inert = true; addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); } });
   menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
-  const go = href => { const el = $(href); if (!el) return; lenis ? lenis.scrollTo(href === '#how' && window.LLFilm ? LLFilm.y() : el, { offset: href === '#lix' ? -20 : 0 }) : el.scrollIntoView({ behavior: 'smooth' }); };
+  const go = href => { const el = $(href); if (!el) return; lenis ? lenis.scrollTo(href === '#how' && window.LLFilm ? LLFilm.y() : el, { offset: href === '#lix' ? -20 : href === '#loan' ? -84 : 0 }) : el.scrollIntoView({ behavior: 'smooth' }); };
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const h = a.getAttribute('href'); if (h.length < 2) return; e.preventDefault(); setMenu(false); go(h); }));
   const spots = $$('.nav__links a[href^="#"]').map(a => ({ a, el: $(a.getAttribute('href')) }));
   const navState = () => {

@@ -11,23 +11,25 @@
   const KEY = [[ON, 0], [.8, 74], [1.9, 91]];
   const toFrame = s => { if (reduce) s = Math.max(s, .8); if (s <= KEY[0][0]) return 0; for (let i = 1; i < KEY.length; i++) if (s < KEY[i][0]) { const [a, fa] = KEY[i - 1], [b, fb] = KEY[i], t = (s - a) / (b - a); return mix(fa, fb, t); } return N - 1; };
 
+  // phones: the picture moves in on the part each step is about
+  const ZOOM = 1.5, cam = { z: 1, m: 0, u: .5, v: .5 };
+  const phone = matchMedia('(max-width:760px) and (orientation:portrait)');
   const openEl = document.getElementById('open');
   let W = 1, H = 1, D = 1, tall = false, short = false, cur = 0, dirty = true, drawn = '';
   const px = () => Math.min(devicePixelRatio, 2) * Math.max(innerWidth, innerHeight * .8);
-  const seq = new LLSeq(window.__LLDEV || (px() > 1300 && innerWidth > 760 && !(navigator.connection || {}).saveData) ? 'mc' : 'ms', N, 12);
+  const seq = new LLSeq(window.__LLDEV || (px() > 1300 && innerWidth > 760 && !(navigator.connection || {}).saveData) ? 'mc' : 'ms', N, innerWidth > 760 ? 12 : 8);
   if (seq.key === 'ms') seq.step = 2;
   seq.onframe = () => { dirty = true; };
   const boot = () => { if (window.__cubeReady || boot.t++ > 40) seq.start(); else setTimeout(boot, 100); }; boot.t = 0; boot();
   const size = () => {
     D = Math.min(devicePixelRatio, 2); W = pin.clientWidth; H = pin.clientHeight; cv.width = Math.round(W * D); cv.height = Math.round(H * D); short = H <= 500; tall = !short && W < 861 || W / H < .85;
-    const w = L.open().w * D; seq.size(w, seq.key === 'mc' ? 1920 : 1120); dirty = true; lay();
+    const w = L.open().w * D * (phone.matches && !reduce ? ZOOM : 1); seq.size(w, seq.key === 'mc' ? 1920 : 1120); dirty = true; lay();
   };
   // two framings of the same take: over the hero's sprite, and opened up
   const fit = (w, u, v, x, y) => ({ w, x: x - u * w, y: y - v * w / AR });
   // on wide screens the open machine fills the space right of the text column, whatever the window's width
   const beside = () => { const n = document.getElementById('notes'), a = n.offsetLeft + n.offsetWidth + 34, b = W - n.offsetLeft, w = Math.min((b - a) / .775, H * 1.42); return fit(w, .5365, .5, (a + b) / 2, H * .575); };
   // phones: the picture fills the space between the heading and the step under it
-  const phone = matchMedia('(max-width:760px) and (orientation:portrait)');
   const between = () => { const h = openEl.querySelector('.h2'), n = document.getElementById('notes'), a = h.offsetTop + h.offsetHeight, b = n.offsetTop, w = Math.min(W * 1.17, (b - a) * 1.95); return fit(w, .54, .5, W / 2, (a + b) / 2); };
   const L = {
     hero: () => { const d = window.__heroDev && window.__heroDev(); if (!d) return L.open(); return fit(d.size * 5.7 / 2.963, .5, .5, d.x + hero.getBoundingClientRect().left, d.y + (parseFloat(getComputedStyle(hero).top) || 0)); },
@@ -35,10 +37,22 @@
   };
   const box = s => { const a = L.hero(), b = L.open(), t = reduce ? 1 : ss(ON, .74, s), m = k => mix(a[k], b[k], t), w = m('w'); return { x: m('x'), y: m('y'), w, h: w / AR }; };
 
+  const shift = b => {
+    if (!cam.m) return b; const h = openEl.querySelector('.h2'), n = document.getElementById('notes'), px = b.x + cam.u * b.w, py = b.y + cam.v * b.h, w = b.w * cam.z;
+    return { x: clamp(mix(px, W * .5, cam.m * .8) - cam.u * w, W - w * .97, w * .03), y: Math.max(mix(py, (h.offsetTop + h.offsetHeight + n.offsetTop) / 2, cam.m * .7) - cam.v * w / AR, h.offsetTop + h.offsetHeight + 14 - .2 * w / AR), w, h: w / AR };
+  };
+
   // the notes: four rows beside the machine, each with a numbered marker on its part. Scrolling walks through them, pointing at one previews it
   const notes = $$('#notes li'), pins = $$('#pins i'), PART = ['poolm', 'cubeb', 'coin', 'frontb'], DY = [-.02, -.15, .085, -.11], FROM = .84, EACH = .27; let act = -1, over = -1;
   const show = i => { if (i === act) return; act = i; notes.forEach((n, k) => { n.classList.toggle('is-act', k === i); n.firstElementChild.setAttribute('aria-current', k === i ? 'step' : 'false'); }); pins.forEach((n, k) => n.classList.toggle('is-act', k === i)); };
-  notes.forEach((n, i) => { const b = n.firstElementChild; b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') over = i; }); b.addEventListener('pointerleave', () => { over = -1; }); b.addEventListener('click', () => { const y = sec.getBoundingClientRect().top + scrollY + (FROM + (i + .5) * EACH) * vh(); window.__lenis ? __lenis.scrollTo(y, { duration: .7 }) : scrollTo({ top: y }); }); });
+  notes.forEach((n, i) => { const b = n.firstElementChild; b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') over = i; }); b.addEventListener('pointerleave', () => { over = -1; }); b.addEventListener('click', () => step(i)); n.addEventListener('click', e => { if (e.target === n) step(i); }); pins[i].addEventListener('click', () => step(i)); });
+  function step(i) { const y = sec.getBoundingClientRect().top + scrollY + (FROM + (i + .5) * EACH) * vh(); window.__lenis ? __lenis.scrollTo(y, { duration: .7 }) : scrollTo({ top: y }); }
+  // phones: swipe sideways to move between the steps, and on from the last one to the film
+  let sx = 0, sy = 0, st = 0; pin.addEventListener('touchstart', e => { const t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; st = e.touches.length > 1 || sx < 24 || sx > innerWidth - 24 ? 0 : e.timeStamp; }, { passive: true });
+  pin.addEventListener('touchend', e => {
+    if (!st || !phone.matches || !sec.classList.contains('is-notes')) return; const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; if (e.timeStamp - st > 800 || Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+    const to = act + (dx < 0 ? 1 : -1); if (to < 0) return; setTimeout(() => { if (to > 3) { const y = window.LLFilm && LLFilm.y(); y && (window.__lenis ? __lenis.scrollTo(y, { duration: .9 }) : scrollTo({ top: y })); return; } step(to); }, 20); // once the smooth scroller has let go of the finger
+  }, { passive: true });
   function pin4(b) { pins.forEach((p, i) => { const [u, v] = at(PART[i], cur); p.style.transform = `translate(${(b.x + u * b.w).toFixed(1)}px,${(b.y + (v + DY[i]) * b.h).toFixed(1)}px)`; }); }
   function lay() { pin4(box(1)); }
 
@@ -53,7 +67,11 @@
     if (hero && !reduce) { const h = 1 - ss(ON + .02, .62, s); hero.style.opacity = im ? h : 1 - ss(.5, 1, s); hero.classList.toggle('is-gone', h <= .001); }
     openEl.classList.toggle('is-on', reduce || s > (phone.matches ? .4 : .66)); sec.classList.toggle('is-notes', reduce || s > (phone.matches ? .6 : .78)); show(over >= 0 ? over : clamp(Math.floor((s - FROM) / EACH), 0, 3)); sec.style.setProperty('--n', clamp((s - FROM) / EACH - Math.max(0, act), 0, 1).toFixed(3));
     if (!live) return;
-    const id = key + ':' + s.toFixed(4); if (id === drawn && !dirty) return; drawn = id; dirty = false;
-    const b = box(s); g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); g.imageSmoothingQuality = 'high'; g.drawImage(im, b.x, b.y, b.w, b.h); if (key >= 50) LLFeather(g, b.x, b.y, b.w, b.h); pin4(b);
+    if (phone.matches && !reduce) {
+      const near = s > FROM - .1, [u, v] = at(PART[Math.max(0, act)], cur), k = Math.min(1, dt * 5.5), go = (n, to, e) => { cam[n] += (to - cam[n]) * k; if (Math.abs(to - cam[n]) < e) cam[n] = to; }; if (cam.m < .02) { cam.u = u; cam.v = v; }
+      go('u', u, .0004); go('v', v, .0004); go('m', near ? 1 : 0, .002); go('z', near ? ZOOM : 1, .002);
+    } else { cam.z = 1; cam.m = 0; }
+    const id = key + ':' + s.toFixed(4) + ':' + [cam.z, cam.m, cam.u, cam.v].map(n => n.toFixed(4)).join(); if (id === drawn && !dirty) return; drawn = id; dirty = false;
+    const b = shift(box(s)); g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); g.imageSmoothingQuality = 'high'; g.drawImage(im, b.x, b.y, b.w, b.h); if (key >= 50) LLFeather(g, b.x, b.y, b.w, b.h); pin4(b);
   }, '10% 0px');
 })();

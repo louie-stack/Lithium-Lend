@@ -17,7 +17,16 @@
   play.addEventListener('click', toggle); $('howHit').addEventListener('click', toggle); snd.addEventListener('click', () => sound(v.muted));
   $('howGo').addEventListener('click', () => { touched = false; sound(true); });
   cc.addEventListener('click', () => { capOn = !capOn; cc.setAttribute('aria-pressed', capOn); cap.classList.toggle('is-off', !capOn); });
-  $('howFull').addEventListener('click', () => { load(); if (document.fullscreenElement) document.exitFullscreen(); else (fr.requestFullscreen ? fr.requestFullscreen() : v.webkitEnterFullscreen && v.webkitEnterFullscreen()); });
+  // full screen: turned sideways where the phone allows it. iPhones use their own player, so the captions go along as a text track
+  const cues = document.createElement('track'); cues.kind = 'captions'; cues.label = 'English'; cues.srclang = 'en'; cues.src = (DEV && DEV.cues_how) || 'video/how.vtt'; v.append(cues); cues.track.mode = 'disabled';
+  v.addEventListener('webkitbeginfullscreen', () => { cues.track.mode = capOn ? 'showing' : 'disabled'; }); v.addEventListener('webkitendfullscreen', () => { cues.track.mode = 'disabled'; });
+  $('howFull').addEventListener('click', () => {
+    load(); if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    if (fr.requestFullscreen) { Promise.resolve(fr.requestFullscreen()).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape')).catch(() => {}); return; }
+    if (!v.webkitEnterFullscreen) return; const f = () => { try { v.webkitEnterFullscreen(); } catch (e) { /* not ready yet: the next tap does it */ } }; cues.track.mode = capOn ? 'showing' : 'disabled'; v.readyState ? f() : v.addEventListener('loadedmetadata', f, { once: true });
+  });
+  // back from full screen: the phone may have been turned on the way, so return to the film
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && matchMedia('(hover:none)').matches) setTimeout(() => { const y = LLFilm.y(); window.__lenis ? __lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y); }, 450); });
   // keys work while the film fills the screen, unless you are typing
   addEventListener('keydown', e => { if (!sec.classList.contains('is-full') || /INPUT|TEXTAREA|BUTTON|A|SUMMARY/.test(document.activeElement.tagName)) return; if (e.key === 'k' || e.key === 'K') toggle(); else if (e.key === 'm' || e.key === 'M') sound(v.muted); else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { touched = true; seek(clamp(v.currentTime + (e.key === 'ArrowRight' ? 5 : -5), 0, D.end - .1)); } });
   const state = () => { const p = v.paused; sec.classList.toggle('is-paused', p); play.setAttribute('aria-label', p ? 'Play' : 'Pause'); $('howHit').setAttribute('aria-label', p ? 'Play' : 'Pause'); };

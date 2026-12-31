@@ -66,9 +66,8 @@
   </div>
 </header>
 <div class="sheet" id="sheet" aria-hidden="true">
-  <a href="#how">How it works</a><a href="#lix">Ask Lix</a>
-  <a href="https://www.lithiumlend.com/docs">Docs</a>
-  <a class="btn btn--azure" href="https://www.lithiumlend.com/app">Launch app<svg><use href="#arr"/></svg></a>
+  <nav class="sheet__l" aria-label="Menu"><a href="#how">How it works</a><a href="#lix">Ask Lix</a><a href="#loan">Work out a loan</a><a href="https://www.lithiumlend.com/docs">Docs<svg aria-hidden="true"><use href="#arr"/></svg></a></nav>
+  <div class="sheet__f"><a class="btn btn--azure btn--lg" href="https://www.lithiumlend.com/app">Launch app<svg><use href="#arr"/></svg></a><a class="btn btn--line btn--lg on-test" href="https://www.lithiumlend.com/app/faucet">Get test tokens<svg><use href="#arr"/></svg></a></div>
 </div>
 
 <main id="top">
@@ -120,9 +119,9 @@
     <div class="mach__pin">
       <canvas class="mach__cv" id="machCv" aria-hidden="true"></canvas>
       <div class="open" id="open">
-        <h2 class="h2">Supply USDC.<br><span>Borrow against Litecoin.</span></h2>
+        <h2 class="h2">Earn interest on USDC.<br><span>Or borrow against <i>your </i>Litecoin.</span></h2>
         <ol class="notes" id="notes">
-          <li><button type="button"><i>1</i><b>Earn on USDC</b><span>Supply USDC. Borrowers pay you interest.</span></button></li>
+          <li><button type="button"><i>1</i><b>Earn on USDC</b><span>Lend your USDC. Borrowers pay you interest.</span></button></li>
           <li><button type="button"><i>2</i><b>Grow your Litecoin</b><span>Put it in the vault. The vault lends it for you.</span></button></li>
           <li><button type="button"><i>3</i><b>Borrow without selling</b><span>Lock your Litecoin. Take USDC.</span></button></li>
           <li><button type="button"><i>4</i><b>Hold your own keys</b><span>Nothing moves until you sign for it.</span></button></li>
@@ -176,8 +175,8 @@
       <section class="loan2" id="loan" aria-labelledby="loanH">
         <h3 class="lix__h" id="loanH">Work out a loan</h3>
         <div class="loan2__in">
-          <label class="loan2__s"><span>Litecoin you lock</span><b id="loanCo"></b><input type="range" id="loanC" min="5" max="500" step="5" value="100"><small id="loanW"></small></label>
-          <label class="loan2__s"><span>USDC you borrow</span><b id="loanDo"></b><input type="range" id="loanD" min="0" max="1000" step="5"><small id="loanM"></small></label>
+          <label class="loan2__s"><span>Litecoin you lock</span><b id="loanCo"></b><button type="button" class="loan2__p" data-for="loanC" data-by="-1" aria-label="Less Litecoin"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><input type="range" id="loanC" aria-label="Litecoin you lock" min="5" max="500" step="5" value="100"><button type="button" class="loan2__p" data-for="loanC" data-by="1" aria-label="More Litecoin"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><small id="loanW"></small></label>
+          <label class="loan2__s"><span>USDC you borrow</span><b id="loanDo"></b><button type="button" class="loan2__p" data-for="loanD" data-by="-1" aria-label="Borrow less"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><input type="range" id="loanD" aria-label="USDC you borrow" min="0" max="1000" step="5"><button type="button" class="loan2__p" data-for="loanD" data-by="1" aria-label="Borrow more"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><small id="loanM"></small></label>
         </div>
         <div class="loan2__out">
           <div class="loan2__g"><p><span>Share of its value you borrow</span><b id="loanL"></b></p>
@@ -216,7 +215,7 @@
         </div>
       </div>
       <nav class="end__to" aria-label="Start in the app">
-        <a href="https://www.lithiumlend.com/app"><b>Earn on USDC</b><span>Supply to the market. Borrowers pay you interest.</span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+        <a href="https://www.lithiumlend.com/app"><b>Earn on USDC</b><span>Lend your USDC. Borrowers pay you interest.</span><svg aria-hidden="true"><use href="#arr"/></svg></a>
         <a href="https://www.lithiumlend.com/app"><b>Borrow against Litecoin</b><span>Take USDC, up to 60% of what your Litecoin is worth.</span><svg aria-hidden="true"><use href="#arr"/></svg></a>
         <a href="https://www.lithiumlend.com/app/vaults"><b>Grow your Litecoin</b><span>Put it in the vault. The vault lends it for you.</span><svg aria-hidden="true"><use href="#arr"/></svg></a>
       </nav>
@@ -248,6 +247,7 @@
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
+<script src="js/phone.js"></script>
 <script src="js/main.js"></script>
 <script src="js/seq.js"></script>
 <script src="js/machine.js"></script>

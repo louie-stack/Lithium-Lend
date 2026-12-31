@@ -21,6 +21,7 @@
   Object.keys(NAMES).forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = NAMES[k]; b.addEventListener('click', () => { tab(k); at(picks); tabs.scrollTo({ left: b.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); }); tabs.append(b); });
   line('lix__open', OPEN); tab('intro');
   const say = async q => {
+    if (window.LLPhone && LLPhone()) { play('hop'); LixChat.ask(q); return; } // phones: the conversation opens as a sheet, with room for the keyboard
     const id = ++turn; shut = .16; box.querySelectorAll('.is-wait').forEach(e => e.remove()); const mine = line('lix__q', q), out = line('lix__r is-wait'); out.innerHTML = '<i></i><i></i><i></i>'; down(mine);
     const [r] = await Promise.all([LixChat.answer(q), new Promise(f => setTimeout(f, reduce ? 0 : 520))]); if (id !== turn) return; out.classList.remove('is-wait'); speak(out, r.text); at(out);
     if (r.href) { const a = document.createElement('a'); a.href = 'https://www.lithiumlend.com' + r.href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Read more in the docs'; out.append(a); }

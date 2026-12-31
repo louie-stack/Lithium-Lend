@@ -390,3 +390,26 @@ button{font-family:inherit}
 /* Lix's desk is as tall as the conversation needs */
 @media (min-width:761px) and (min-height:501px){.desk{height:clamp(500px,60vh,570px)}}
 @media (max-height:500px) and (orientation:landscape){.hero__read{display:none}}
+
+/* ---------- Robbie, 31 Dec: menu titles in capitals, full strength, heavier ---------- */
+.nav__links{font-weight:500;font-size:13px;letter-spacing:.055em;text-transform:uppercase;gap:32px}
+.nav__links a,.nav__links a:hover{opacity:1}.nav__links a::after{height:1.5px;right:.055em}
+@media (hover:hover){.nav__links a:hover::after{transform:none}}
+@media (min-width:1101px) and (min-height:760px){.nav__links{font-size:13.5px}}
+/* the open menu: big rows, then the two ways into the app (small screens) */
+.sheet{justify-content:flex-start;gap:28px;padding:96px max(var(--pad),env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;font-size:inherit;letter-spacing:0}
+.sheet__l{display:grid}.sheet__l a{display:flex;align-items:center;justify-content:space-between;min-height:70px;border-bottom:1px solid var(--rule);font-weight:500;font-size:22px;line-height:1.1;letter-spacing:.035em;text-transform:uppercase}.sheet__l svg{width:18px;height:18px}
+.sheet__f{display:grid;gap:10px;margin-top:auto}.sheet .btn{margin:0;align-self:auto;font-size:16px;justify-content:space-between}
+.sheet .btn--line{color:var(--ink);box-shadow:0 0 0 1px rgba(18,26,44,.24) inset}.sheet .btn--line svg{background:rgba(18,26,44,.08)}
+html[data-net=mainnet] .sheet .on-test{display:none}
+@media (min-width:601px),(max-height:500px){.sheet__f{grid-template-columns:1fr 1fr}.sheet__l a{min-height:58px}}
+.loan2__p{display:none}.scrim{display:none}
+
+.open>.h2 i{font-style:normal}
+@media (min-width:761px) and (max-width:860px) and (min-height:501px),(min-width:761px) and (max-aspect-ratio:17/20){.open>.h2{font-size:clamp(24px,5.8vw,54px)}}
+/* phones held sideways: the conversation takes the full height, the menu fits, the bar follows the dark ending */
+@media (max-height:500px) and (orientation:landscape){
+  .ask{right:8px;top:8px;bottom:8px;width:min(480px,calc(100vw - 16px));height:auto;border-radius:20px}.ask__top{padding:8px 8px 8px 14px}.ask__top img{width:36px;height:36px}.ask__log{padding-top:12px}.ask__f{margin-bottom:10px}.ask__n{display:none}.has-keys .ask{top:calc(var(--vt,0px) + 4px);bottom:auto;height:calc(var(--vh,100dvh) - 8px)}
+  .scrim{display:block;position:fixed;z-index:69;inset:0;background:rgba(6,14,36,.5);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}.has-ask .scrim{opacity:1;visibility:visible;transition:opacity .35s}.has-ask,.has-ask body{overflow:hidden}
+  .sheet{padding-top:78px;padding-bottom:14px;gap:14px}.sheet__l a{min-height:47px;font-size:18px}.sheet .btn--lg{height:50px}
+}

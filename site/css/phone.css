@@ -100,3 +100,66 @@ body{overflow-x:clip}
 .loan2{margin-top:var(--gap)}.loan2 .lix__h{font-size:min(6.1vw,24px);margin-bottom:12px}
 .loan2__n{padding-bottom:18px}.loan2__s{padding:18px 0 14px}.loan2__s b,.loan2__g p b{font-size:28px}
 .loan2__k{font-size:14px}
+
+/* ================= 31 Dec: made for a thumb ================= */
+html{-webkit-tap-highlight-color:transparent}
+a,button,summary,label,input{touch-action:manipulation}
+/* the bar: solid, so nothing shows through behind the logo, with the way into the app always in reach */
+.nav.is-scrolled{background:#eff4fa;-webkit-backdrop-filter:none;backdrop-filter:none}.nav.is-inv.is-scrolled{background:#071536;box-shadow:0 1px 0 rgba(255,255,255,.12)}
+.nav__end{gap:8px}.nav .btn--dark{display:inline-flex;height:44px;padding:0 15px;border-radius:12px;font-size:14.5px}.nav .btn--dark svg{display:none}
+.nav__menu{width:44px;height:44px;margin-right:-4px;background:none}.nav__menu i,.nav.is-inv .nav__menu i{width:20px;background:currentColor}.nav.is-inv .nav__menu{background:none;color:inherit}.nav__menu{color:var(--ink)}
+.nav.is-open .btn--dark{visibility:hidden}
+.nav.is-open{background:var(--paper);box-shadow:none}
+.sheet{padding-top:74px}
+
+/* the opening: longer first line, and every bar and marker can be tapped */
+.open>.h2{font-size:min((100vw - 40px)/13.25,31px)}.open>.h2 i{display:none}.open{overflow:clip}
+.notes li:nth-child(n)::before{height:35px;border:solid transparent;border-width:16px 0;margin:-16px 0;background-clip:padding-box;background-origin:padding-box;pointer-events:auto}
+.mach__pin{touch-action:pan-y}.is-notes .pins i{pointer-events:auto}.pins i::after{content:"";position:absolute;inset:-9px}
+.pins i{transition:background .3s,color .3s,box-shadow .3s,opacity .4s}
+
+/* the film: tap the picture to pause it */
+.how__f:not(:fullscreen) .how__hit{display:block;position:relative;inset:auto;grid-area:2/1;width:100%;height:auto;z-index:2;border-radius:8px}
+.how__f:not(:fullscreen) .how__hit::before,.how__f:not(:fullscreen) .how__hit::after{content:"";position:absolute;left:50%;top:50%;opacity:0;transition:opacity .25s,transform .35s var(--ease);pointer-events:none}
+.how__f:not(:fullscreen) .how__hit::before{width:64px;height:64px;margin:-32px;border-radius:20px;background:rgba(9,17,42,.78);transform:scale(.86)}
+.how__f:not(:fullscreen) .how__hit::after{margin:-11px 0 0 -7px;border:solid transparent;border-width:11px 0 11px 18px;border-left-color:#fff}
+.has-begun.is-paused .how__f:not(:fullscreen) .how__hit::before,.has-begun.is-paused .how__f:not(:fullscreen) .how__hit::after{opacity:1;transform:none}
+.how__cap{text-wrap:pretty}
+
+/* Lix: pick a question or type one; the conversation opens as a sheet */
+.chat .chat__log{max-height:none;overflow:visible}
+.scrim{display:block;position:fixed;z-index:69;inset:0;background:rgba(6,14,36,.5);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}.has-ask .scrim{opacity:1;visibility:visible;transition:opacity .35s}
+.has-ask,.has-ask body{overflow:hidden}
+.ask{left:0;right:0;width:auto;top:calc(var(--vt,0px) + 36px);bottom:auto;height:calc(var(--vh,100dvh) - 36px);border-radius:22px 22px 0 0;box-shadow:none;opacity:1;transform:translateY(105%);transition:transform .5s cubic-bezier(.22,.8,.2,1),visibility 0s .5s}
+.ask.is-on{transition:transform .5s cubic-bezier(.22,.8,.2,1)}
+.has-keys .ask{top:calc(var(--vt,0px) + 8px);height:calc(var(--vh,100dvh) - 8px)}
+.ask__top{position:relative;padding:20px 10px 12px 18px;touch-action:none}.ask__top::before{content:"";position:absolute;left:50%;top:8px;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:rgba(18,26,44,.2)}
+.ask__log{padding:18px 18px 10px}.ask__m{font-size:17px}.ask__m a{padding:6px 0;margin-top:4px}
+.ask__c{display:grid;gap:8px;width:100%}.ask__c button{min-height:48px;padding:10px 16px;border-radius:13px;font-weight:400;font-size:16.5px}
+.ask__f{margin:10px 14px 0}.ask__f input{font-size:17px}.ask__n{padding-bottom:max(14px,env(safe-area-inset-bottom))}.has-keys .ask__n{display:none}.has-keys .ask__f{margin-bottom:10px}
+
+/* the calculator: minus and plus at the ends of each slider */
+.loan2__s{grid-template-columns:44px 1fr auto 44px;gap:0 12px;align-items:center}
+.loan2__s>span{grid-area:1/1/2/3}.loan2__s>b{grid-area:1/3/2/5;justify-self:end}
+.loan2__p{grid-row:2;grid-column:1;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:rgba(18,26,44,.07);color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.loan2__p svg{width:16px;height:16px;pointer-events:none}.loan2__p~.loan2__p{grid-column:4}
+.loan2 .loan2__s input[type=range]{grid-area:2/2/3/4;margin:0}.loan2__s{row-gap:10px}.loan2__s small{font-size:15px}
+
+/* a press shows at once, and nothing stays lit after the finger has gone */
+@media (hover:none){
+  .chat__q button:hover,.dock__b div button:hover,.ask__c button:hover{background:none;color:#2b4f88}.end__to a:hover{background:none}.end__to a:hover svg{background:rgba(52,93,157,.12);color:var(--azure);transform:none}.btn:hover svg{transform:none}.chat__tabs button:hover{background:none}.chat__tabs [aria-pressed=true]:hover{background:var(--ink)}
+}
+.btn,.how__b,.loan2__p,.ask__f button,.chat .lix__f button,.nav__menu{transition:transform .2s var(--ease),background .25s,opacity .3s}
+.btn:active,.how__b:active,.loan2__p:active,.ask__f button:active,.chat .lix__f button:active{transform:scale(.95)}
+.hero__cta:active::before{background:var(--azure-2)}
+.chat__q button:active,.dock__b div button:active,.ask__c button:active,.end__to a:active,.chat__tabs [aria-pressed=false]:active{background:rgba(52,93,157,.12)}
+.sheet__l a:active,.faq summary:active,.foot__cols a:active,.loan2__a:active{color:var(--azure);opacity:.7}
+@media (max-width:350px){.nav .btn--dark{padding:0 12px;font-size:14px}.nav__logo svg{width:104px}}
+@media (hover:none){.nav .btn--dark:hover{background:var(--ink)}.nav.is-inv .btn--dark:hover{background:var(--paper);color:var(--ink)}.end .btn--light:hover{background:#fff}.end .btn--line:hover{background:none}.sheet .btn--line:hover{background:none;color:var(--ink)}.btn--azure:hover{background:var(--azure)}.notes button:hover b{color:inherit}.notes .is-act button:hover b{color:var(--ink)}.sheet .btn--line:hover svg{color:var(--ink)}}
+/* one play button at a time on the picture */
+.has-begun.is-paused .how__start .btn{opacity:0;pointer-events:none}
+@media (max-width:350px){.how__b{flex-basis:44px}.how__bar{gap:5px}.how__t{font-size:13.5px}.notes b{font-size:20px}.notes span{font-size:16px}.loan2__s b,.loan2__g p b{font-size:25px}.loan2__s span,.loan2__g p span{font-size:15.5px}.ask__f input{font-size:16px}}
+/* full screen while the phone is still upright: picture in the middle, words and controls under it */
+.how__f:fullscreen{display:flex;flex-direction:column;justify-content:center;padding:0;background:#050d22}
+.how__f:fullscreen video{position:static;height:auto;aspect-ratio:16/9;border-radius:0}
+.how__f:fullscreen .how__start,.how__f:fullscreen .dock{display:none}
+.how__f:fullscreen .how__hit{display:block;inset:0;height:100%}.how__f:fullscreen .how__ui{position:relative;left:auto;right:auto;bottom:auto;margin:0 20px;padding-top:26px}

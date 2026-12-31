@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:00.390 --> 00:00:03.840
+This is Lithium. It's a lending market for Litecoin,
+
+00:00:03.840 --> 00:00:05.590
+built on LitVM.
+
+00:00:05.880 --> 00:00:09.180
+Some people supply USDC and earn interest.
+
+00:00:09.180 --> 00:00:12.420
+Others borrow it, using their Litecoin to back the loan.
+
+00:00:13.310 --> 00:00:14.910
+Let's start with earning.
+
+00:00:14.910 --> 00:00:17.960
+Say you've got some USDC sitting in your wallet.
+
+00:00:17.960 --> 00:00:19.100
+You supply it to Lithium,
+
+00:00:19.100 --> 00:00:21.940
+and it joins a pool with everyone else's.
+
+00:00:22.300 --> 00:00:24.620
+Borrowers pay interest to use that pool.
+
+00:00:24.620 --> 00:00:27.070
+And that interest goes to the people who filled it.
+
+00:00:27.740 --> 00:00:29.370
+The rate isn't fixed.
+
+00:00:29.370 --> 00:00:32.380
+The more of the pool is borrowed, the higher it goes.
+
+00:00:32.880 --> 00:00:34.520
+And you can take your money out
+
+00:00:34.520 --> 00:00:36.620
+whenever there's enough free in the pool.
+
+00:00:37.680 --> 00:00:40.540
+Now the other side. You've got Litecoin,
+
+00:00:40.540 --> 00:00:42.930
+you need some dollars, and you don't want to sell.
+
+00:00:43.020 --> 00:00:46.270
+So you lock your Litecoin in Lithium as collateral.
+
+00:00:46.260 --> 00:00:48.670
+Then you can borrow USDC,
+
+00:00:48.670 --> 00:00:51.600
+up to 60% of what that Litecoin is worth.
+
+00:00:51.930 --> 00:00:53.610
+It goes straight to your wallet.
+
+00:00:53.780 --> 00:00:57.410
+Pay it back, with interest, and your Litecoin unlocks.
+
+00:00:58.430 --> 00:01:00.250
+There's one number to keep an eye on.
+
+00:01:00.250 --> 00:01:03.600
+It's how much you owe, next to what your Litecoin is worth.
+
+00:01:04.000 --> 00:01:07.420
+If the price of Litecoin drops, that number climbs.
+
+00:01:07.470 --> 00:01:08.790
+Go past 70%,
+
+00:01:08.790 --> 00:01:12.020
+and the market can take your Litecoin to clear the loan.
+
+00:01:12.630 --> 00:01:15.130
+To bring it back down, pay some of it back,
+
+00:01:15.130 --> 00:01:16.990
+or add more Litecoin.
+
+00:01:17.810 --> 00:01:21.190
+If you'd rather just hold Litecoin, there's the vault.
+
+00:01:21.190 --> 00:01:24.180
+You put it in, and the vault lends it out for you.
+
+00:01:24.180 --> 00:01:27.320
+You get a receipt, and that's your share of what's inside.
+
+00:01:27.550 --> 00:01:31.230
+As borrowers pay interest, your share is worth more.
+
+00:01:31.230 --> 00:01:33.660
+The vault keeps 10% of that interest.
+
+00:01:34.720 --> 00:01:37.040
+And here's what it all stands on.
+
+00:01:37.040 --> 00:01:39.380
+Lithium is built on Compound III,
+
+00:01:39.380 --> 00:01:41.960
+one of the best known lending systems in crypto.
+
+00:01:42.280 --> 00:01:45.160
+Prices come from DIA. If a price is missing
+
+00:01:45.160 --> 00:01:47.830
+or out of date, it gets rejected.
+
+00:01:47.990 --> 00:01:50.130
+Your Litecoin goes in as it is,
+
+00:01:50.130 --> 00:01:52.040
+with no wrapped token in between.
+
+00:01:53.180 --> 00:01:56.660
+And nothing moves until you approve it in your own wallet.
+
+00:01:57.810 --> 00:02:00.780
+That's Lithium. Lending, in a new lite.

@@ -91,14 +91,14 @@
   const add = (cls, text) => { const p = document.createElement('p'); p.className = 'ask__m ' + cls; p.textContent = text; log.append(p); log.scrollTop = log.scrollHeight; return p; };
   const chips = L => { log.querySelectorAll('.ask__c').forEach(c => c.remove()); if (!L || !L.length) return; const c = document.createElement('div'); c.className = 'ask__c'; L.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.addEventListener('click', () => send(t)); c.append(b); }); log.append(c); log.scrollTop = log.scrollHeight; };
   async function send(q) {
-    q = q.trim(); if (!q || busy) return; busy = true; inp.value = ''; chips(); add('is-me', q);
+    q = q.trim(); if (!q || busy) return; busy = true; inp.value = ''; chips(); const mine = add('is-me', q);
     const p = add('is-lix is-wait', ''); p.innerHTML = '<i></i><i></i><i></i>'; const [r] = await Promise.all([answer(q), wait(420)]);
     p.classList.remove('is-wait'); p.textContent = r.text; if (r.href) { const a = document.createElement('a'); a.href = DOC + r.href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Read more in the docs'; p.append(a); }
-    log.scrollTop = Math.max(0, p.offsetTop - log.offsetTop - 60); chips(r.more); busy = false;
+    chips(r.more); log.scrollTop = Math.max(0, mine.offsetTop - log.offsetTop - 14); busy = false;
   }
   el.querySelector('form').addEventListener('submit', e => { e.preventDefault(); send(inp.value); });
-  const open = () => { back = document.activeElement; el.inert = false; el.classList.add('is-on'); document.documentElement.classList.add('has-ask'); if (!begun) { begun = true; add('is-lix', 'Hey, I’m Lix. Ask me how lending works here, or give me numbers and I’ll do the maths.'); chips(['How does Lithium work?', 'What if the price drops 30%?', 'How much can I borrow with 50 zkLTC?']); } if (matchMedia('(hover: hover)').matches) setTimeout(() => inp.focus({ preventScroll: true }), 60); };
-  const close = () => { el.classList.remove('is-on'); el.inert = true; document.documentElement.classList.remove('has-ask'); back && back.focus && back.focus({ preventScroll: true }); };
+  const open = () => { back = document.activeElement; el.inert = false; el.classList.add('is-on'); document.documentElement.classList.add('has-ask'); dispatchEvent(new CustomEvent('ask', { detail: true })); if (!begun) { begun = true; add('is-lix', 'Hey, I’m Lix. Ask me how lending works here, or give me numbers and I’ll do the maths.'); chips(['How does Lithium work?', 'What if the price drops 30%?', 'How much can I borrow with 50 zkLTC?']); } if (matchMedia('(hover: hover)').matches) setTimeout(() => inp.focus({ preventScroll: true }), 60); };
+  const close = () => { el.classList.remove('is-on'); el.inert = true; document.documentElement.classList.remove('has-ask'); dispatchEvent(new CustomEvent('ask', { detail: false })); back && back.focus && back.focus({ preventScroll: true }); };
   el.querySelector('.ask__x').addEventListener('click', close); addEventListener('keydown', e => { if (e.key === 'Escape' && el.classList.contains('is-on')) close(); });
   document.addEventListener('click', e => { const b = e.target.closest('[data-ask]'); if (b) { e.preventDefault(); open(); } });
   // one line and three questions for each part of the film
