@@ -115,7 +115,7 @@ a,button,summary,label,input{touch-action:manipulation}
 /* the opening: longer first line, and every bar and marker can be tapped */
 .open>.h2{font-size:min((100vw - 40px)/13.25,31px)}.open>.h2 i{display:none}.open{overflow:clip}
 .notes li:nth-child(n)::before{height:35px;border:solid transparent;border-width:16px 0;margin:-16px 0;background-clip:padding-box;background-origin:padding-box;pointer-events:auto}
-.mach__pin{touch-action:pan-y}.is-notes .pins i{pointer-events:auto}.pins i::after{content:"";position:absolute;inset:-9px}
+.mach__pin,.mach__pin *{touch-action:pan-y}.is-notes .mach__pin{pointer-events:auto}.is-notes .pins i{pointer-events:auto}.pins i::after{content:"";position:absolute;inset:-9px}
 .pins i{transition:background .3s,color .3s,box-shadow .3s,opacity .4s}
 
 /* the film: tap the picture to pause it */
