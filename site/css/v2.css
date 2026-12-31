@@ -49,10 +49,10 @@ html[data-net=testnet] .on-main,html[data-net=mainnet] .on-test{display:none}
 .lix__f:focus-within{box-shadow:0 0 0 2px var(--azure)}.lix__f input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:18px;letter-spacing:-.015em;color:var(--ink);padding:14px 16px;outline:0}.lix__f input::placeholder{color:#66728a}
 .lix__f button{flex:0 0 52px;height:52px;border:0;border-radius:9px;background:var(--azure);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .3s}.lix__f button:hover{background:var(--ink)}.lix__f svg{width:15px;height:15px}
 .lix__a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease);margin:-14px 0 0}.lix__a.is-on{grid-template-rows:1fr}.lix__in{overflow:hidden;min-height:0;display:grid;gap:10px}
-.lix__q{font-size:15px;color:var(--ink-3);padding-top:10px}.lix__r{font-size:clamp(19px,1.6vw,23px);line-height:1.42;letter-spacing:-.022em;text-wrap:pretty}.lix__r span{opacity:0;animation:lxW .45s var(--ease) forwards;white-space:pre-wrap}@keyframes lxW{from{opacity:0}to{opacity:1}}
-.lix__r.is-wait{display:flex;gap:6px;padding:8px 0}.lix__r i{width:9px;height:9px;background:var(--azure);animation:lxD 1s infinite}.lix__r i:nth-child(2){animation-delay:.14s}.lix__r i:nth-child(3){animation-delay:.28s}@keyframes lxD{50%{opacity:.2}}
+@keyframes lxW{from{opacity:0}to{opacity:1}}
+@keyframes lxD{50%{opacity:.2}}
 .lix__m{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;opacity:0;animation:lxW .6s forwards;padding:6px 2px 14px}.lix__m a{font-size:15px;border-bottom:1px solid rgba(18,26,44,.3);margin-right:8px}.lix__m button{border:1px solid rgba(52,93,157,.4);background:none;border-radius:9px;padding:9px 13px;font:inherit;font-size:15px;letter-spacing:-.01em;color:var(--azure);cursor:pointer;transition:background .3s,color .3s}.lix__m button:hover{background:var(--azure);color:#fff}
-@media (prefers-reduced-motion:reduce){.lix__r span,.lix__m{opacity:1}}
+@media (prefers-reduced-motion:reduce){.lix__m{opacity:1}}
 .lix .faq__list summary{font-size:19px;padding:19px 0}.lix .faq__list p{font-size:16px;padding:0 40px 22px 0}
 
 @media (min-width:1001px) and (max-width:1240px){.notes b{font-size:17px}.notes span{font-size:14px}.notes{gap:18px}.notes .el{width:38px;height:38px;font-size:17px;padding:4px 4px 5px 8px}.el sup{left:8px;top:4px;font-size:9px}}
@@ -281,24 +281,15 @@ html[data-net=mainnet] .end .btn--line{background:var(--paper);color:var(--ink);
 .lix__head{display:grid;gap:10px;margin-bottom:clamp(24px,2.8vw,40px)}.lix__head .lead{font-size:18px;line-height:1.5}
 .desk{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);height:clamp(520px,68vh,640px);border-radius:24px;overflow:hidden;background:radial-gradient(90% 70% at 21% 52%,var(--paper) 30%,#d3e0f1 100%);box-shadow:0 0 0 1px rgba(18,26,44,.08),0 50px 90px -60px rgba(6,16,44,.5)}
 .desk .lix__v{position:relative;top:auto;min-width:0}.desk .lix__v canvas{height:100%}
-.chat{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;min-width:0;margin:12px;border-radius:16px;background:#fbfcfe;box-shadow:0 0 0 1px rgba(18,26,44,.07),0 24px 50px -34px rgba(6,16,44,.45)}
-.chat__tabs{display:flex;gap:4px;padding:10px 12px;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none}.chat__tabs::-webkit-scrollbar{display:none}
-.chat__tabs button{flex:0 0 auto;min-height:40px;padding:0 13px;border:0;border-radius:10px;background:none;color:var(--ink-2);font:400 15px/1 var(--sans);letter-spacing:-.01em;cursor:pointer;transition:background .25s,color .25s}.chat__tabs button:hover{background:rgba(52,93,157,.1)}.chat__tabs [aria-pressed=true]{background:var(--ink);color:#fff}
-.chat .chat__log{position:relative;display:flex;flex-direction:column;gap:12px;margin:0;padding:22px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(18,26,44,.2) transparent}
-.chat__log>p{flex:0 0 auto;max-width:88%;padding:13px 16px 14px;border-radius:16px;font-size:17px;line-height:1.48;letter-spacing:-.012em;text-wrap:pretty}
-.chat__log .lix__r{align-self:flex-start;background:#e9f0f9;border-bottom-left-radius:5px}.chat__log .lix__q{align-self:flex-end;background:var(--azure);color:#fff;border-bottom-right-radius:5px}
-.chat__log .lix__r a{display:table;margin-top:9px;font-size:15px;color:#2b4f88;border-bottom:1px solid rgba(43,79,136,.4)}.chat__log .lix__r.is-wait{padding:18px 16px}
-.chat__q{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 14px}
-.chat__q button{min-height:40px;padding:8px 13px;border:0;border-radius:11px;background:none;box-shadow:0 0 0 1px rgba(52,93,157,.34) inset;color:#2b4f88;font:400 15px/1.25 var(--sans);letter-spacing:-.01em;text-align:left;cursor:pointer;transition:background .25s,color .25s}.chat__q button:hover{background:var(--azure);color:#fff}
-.chat .lix__f{margin:0 12px 12px;box-shadow:0 0 0 1px rgba(18,26,44,.16);padding:5px}.chat .lix__f:focus-within{box-shadow:0 0 0 2px var(--azure)}.chat .lix__f input{font-size:17px;padding:12px 14px}.chat .lix__f button{flex-basis:46px;height:46px}
+
 .faq{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(32px,4.6vw,68px);margin-top:clamp(44px,5vw,76px)}.faq .lix__h{grid-column:1/-1;margin:0 0 18px}
 @media (max-width:1000px){.desk{grid-template-columns:minmax(0,.62fr) minmax(0,1fr)}.desk .lix__v canvas{height:100%}}
 @media (max-width:760px){
   .desk{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;height:auto;border-radius:20px;background:radial-gradient(80% 34% at 50% 20%,var(--paper) 30%,#d3e0f1 100%)}.desk .lix__v canvas{height:min(74vw,330px)}
-  .chat{margin:8px;height:min(580px,82vh);height:min(580px,82svh)}.chat .chat__log{padding:16px}.chat__log>p{font-size:16.5px;max-width:94%}.chat__q{padding:0 14px 12px}.chat__q button:nth-child(3){display:none}.chat__tabs button{min-height:44px}
+  
   .faq{grid-template-columns:minmax(0,1fr)}.faq__list+.faq__list{border-top:0}
 }
-@media (max-height:500px) and (orientation:landscape){.desk{height:calc(100vh - 86px);grid-template-columns:.5fr 1fr}.desk .lix__v{top:0}.chat__q button:nth-child(n+2){display:none}.chat__tabs{padding:6px 8px}.chat .chat__log{padding:12px}.chat__log>p{font-size:15.5px}}
+@media (max-height:500px) and (orientation:landscape){.desk{height:calc(100vh - 86px);grid-template-columns:.5fr 1fr}.desk .lix__v{top:0}}
 
 /* ---------- the ending: its own dark section. The invitation on the left, three ways into the app on the right ---------- */
 .end{position:relative;overflow:hidden;color:#fff;min-height:0;display:block;background:radial-gradient(70% 90% at 82% 108%,#2c5cae 0%,rgba(28,66,140,.55) 38%,rgba(10,28,68,0) 72%),#071736}
@@ -317,15 +308,13 @@ html[data-net=mainnet] .end .btn--line{background:var(--paper);color:var(--ink);
 @media (max-width:480px){.end__go{flex-direction:column;align-items:stretch;width:100%}.end__go .btn{justify-content:space-between}}
 
 /* questions as a short menu that fills the window until the talk begins */
-@media (min-width:761px) and (min-height:501px){.chat__q{display:grid;gap:0;padding:0 22px 12px}.chat__q button{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:0 4px;border-radius:0;box-shadow:0 -1px 0 var(--rule);font-size:16px}.chat__q button::after{content:"";width:7px;height:7px;margin-right:6px;border:solid currentColor;border-width:1.4px 1.4px 0 0;transform:rotate(45deg);transition:translate .3s var(--ease)}.chat__q button:hover{background:none;color:var(--azure)}.chat__q button:hover::after{translate:4px 0}}
+
 /* his opening line is set large and fills the window; replies are bubbles */
-.chat__log>.lix__open{margin:0;padding:clamp(6px,1vw,14px) 0 10px;max-width:15.5em;background:none;font-size:clamp(23px,2.05vw,30px);line-height:1.24;letter-spacing:-.032em}
-@media (max-width:760px){.chat{height:min(500px,78vh);height:min(500px,78svh)}.chat__log>.lix__open{font-size:23px}}
+
 @media (max-width:860px),(max-aspect-ratio:17/20){.open>.h2{text-align:left}}
-@media (max-height:500px) and (orientation:landscape){.chat__log>.lix__open{font-size:18px;max-width:none;padding:2px 0}}
+
 .desk{overflow:clip}
 @media (min-width:761px){.desk{grid-template-rows:minmax(0,1fr)}}
-.chat{min-height:0}
 
 /* ================= 30 Dec: one set of edges, no boxes. Every part's content starts and ends on the same two lines; backgrounds melt into the page ================= */
 :root{--e:max(var(--pad),calc((100% - var(--col))/2));--colw:min(100% - 2*var(--pad),var(--col))}
@@ -391,7 +380,7 @@ button{font-family:inherit}
 @media (min-width:761px) and (min-height:501px){.desk{height:clamp(500px,60vh,570px)}}
 @media (max-height:500px) and (orientation:landscape){.hero__read{display:none}}
 
-/* ---------- Robbie, 31 Dec: menu titles in capitals, full strength, heavier ---------- */
+/* ---------- Menu titles in capitals, full strength, heavier ---------- */
 .nav__links{font-weight:500;font-size:13px;letter-spacing:.055em;text-transform:uppercase;gap:32px}
 .nav__links a,.nav__links a:hover{opacity:1}.nav__links a::after{height:1.5px;right:.055em}
 @media (hover:hover){.nav__links a:hover::after{transform:none}}
@@ -413,3 +402,44 @@ html[data-net=mainnet] .sheet .on-test{display:none}
   .scrim{display:block;position:fixed;z-index:69;inset:0;background:rgba(6,14,36,.5);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}.has-ask .scrim{opacity:1;visibility:visible;transition:opacity .35s}.has-ask,.has-ask body{overflow:hidden}
   .sheet{padding-top:78px;padding-bottom:14px;gap:14px}.sheet__l a{min-height:47px;font-size:18px}.sheet .btn--lg{height:50px}
 }
+
+/* Lix is live: the whole of his side can be touched, with one quiet line of things to try */
+.desk .lix__poke{inset:0;border-radius:24px 0 0 24px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:default}
+.desk .lix__poke:focus-visible{outline:2px solid var(--azure);outline-offset:-6px}
+.lix__hint{position:absolute;left:0;right:0;bottom:20px;margin:0;text-align:center;font-size:15px;line-height:1.3;letter-spacing:-.01em;color:var(--ink-2);pointer-events:none;opacity:0;transition:opacity .5s}.is-live .lix__hint{opacity:1}.lix__hint.is-out{opacity:0}
+/* Lix: no play hint when he is asked to keep still, or when a phone is on its side and there is no room */
+@media (prefers-reduced-motion:reduce){#lixHint{display:none}}
+@media (max-height:500px) and (orientation:landscape){#lixHint{display:none}}
+/* Lix: his stage runs on a little way under the chat card, so he can go behind it. His sounds are off until this is pressed */
+@media (min-width:761px){.desk .lix__v canvas{width:calc(100% + 26px)}}
+.lix__snd{position:absolute;left:12px;bottom:10px;width:44px;height:44px;border:0;background:none;color:#47536b;cursor:pointer;display:none;place-items:center;border-radius:12px;z-index:3}.is-live .lix__snd{display:grid}.lix__snd svg{width:22px;height:22px;fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.lix__snd .w,.lix__snd .x{fill:none}.lix__snd .w,.lix__snd[aria-pressed=true] .x{display:none}.lix__snd[aria-pressed=true] .w{display:block}.lix__snd:hover,.lix__snd[aria-pressed=true]{color:var(--azure)}.lix__snd:focus-visible{outline:2px solid var(--azure);outline-offset:-4px}
+@media (prefers-reduced-motion:reduce){.lix .lix__snd{display:none}}
+@media (min-width:761px) and (max-width:1000px),(max-height:500px) and (orientation:landscape){.lix__snd{top:8px;bottom:auto;left:8px}}
+/* Lix's world: words pinned to his blocks, and night */
+
+.desk{position:relative;isolation:isolate}
+
+@media (min-width:1001px) and (min-height:501px){.desk{grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);height:clamp(540px,70vh,680px)}}
+
+.ask__m{overflow-wrap:anywhere}
+
+.lix__head .lead{max-width:none}
+
+/* Lix and his answer share one quiet surface: him on the left, one thing said at a time on the right */
+.talk{display:flex;flex-direction:column;min-width:0;padding:clamp(28px,3vw,48px) clamp(28px,3vw,48px) clamp(24px,2.4vw,36px) 12px;position:relative;z-index:2}
+.talk__say{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;outline-offset:6px}
+.talk__q{margin:0 0 12px;font-size:16px;line-height:1.35;color:var(--ink-3);letter-spacing:-.01em;overflow-wrap:anywhere}
+.talk__a{margin:0;font-size:clamp(26px,2.3vw,36px);line-height:1.18;letter-spacing:-.034em;color:var(--ink);text-wrap:balance;overflow-wrap:anywhere}
+.talk__a.is-long{font-size:clamp(20px,1.6vw,24px);line-height:1.34;letter-spacing:-.022em;text-wrap:pretty}
+.talk__a span,.talk__ask,.talk__l{opacity:0;animation:tkIn .5s var(--ease) forwards}@keyframes tkIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.talk__a span{display:inline-block;white-space:pre}
+.talk__ask{margin:14px 0 0;font-size:clamp(17px,1.3vw,20px);line-height:1.35;letter-spacing:-.018em;color:var(--ink-2)}
+.talk__l{align-self:flex-start;display:inline-flex;align-items:center;min-width:44px;min-height:44px;margin:4px 0 -12px;font-size:15px;color:#2b4f88;text-decoration:underline;text-decoration-color:rgba(43,79,136,.35);text-underline-offset:5px}.talk__l:hover{text-decoration-color:currentColor}
+.talk__w{display:flex;gap:7px;padding:12px 0}.talk__w i{width:10px;height:10px;background:var(--azure);animation:lxD 1s infinite}.talk__w i:nth-child(2){animation-delay:.14s}.talk__w i:nth-child(3){animation-delay:.28s}
+.talk__p{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;min-height:44px;align-content:flex-end}
+.talk__p button{min-height:44px;padding:9px 16px;border:0;border-radius:12px;background:rgba(255,255,255,.72);box-shadow:0 0 0 1px rgba(52,93,157,.22) inset;color:#2b4f88;font:400 16px/1.25 var(--sans);letter-spacing:-.012em;text-align:left;cursor:pointer;transition:background .25s,color .25s,transform .2s var(--ease)}
+.talk__p.is-warm button:hover{background:var(--azure);color:#fff}.lix__hint.is-gone{opacity:0!important}.talk__p button:active{transform:scale(.97)}
+.talk .lix__f{margin:0;box-shadow:0 0 0 1px rgba(18,26,44,.12),0 24px 50px -36px rgba(18,26,44,.5)}.talk .lix__f:focus-within{box-shadow:0 0 0 2px var(--azure)}
+@media (prefers-reduced-motion:reduce){.talk__a span,.talk__ask,.talk__l{animation:none;opacity:1}}
+@media (min-width:761px){.desk .lix__v canvas{width:calc(100% + 40px)}}
+@media (max-width:1000px){.talk{padding:22px 22px 20px 4px}.talk__a{font-size:23px}.talk__p button{font-size:15px;padding:9px 13px}}
+@media (max-height:500px) and (orientation:landscape){.desk{grid-template-columns:.8fr 1fr}.talk{padding:12px 14px 12px 4px}.talk__a{font-size:20px}.talk__a.is-long{font-size:16px}.talk__q{margin-bottom:4px;font-size:14px}.talk__p{margin-bottom:8px;flex-wrap:nowrap;overflow:hidden}.talk__p button{white-space:nowrap}.talk__p button:nth-child(n+3){display:none}.talk .lix__f input{padding:8px 12px}.talk .lix__f button{height:44px}}

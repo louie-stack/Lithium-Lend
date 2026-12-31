@@ -58,16 +58,6 @@ body{overflow-x:clip}
 .lix__head{margin-bottom:8px}.lix__head .lead{font-size:17px}
 .desk{display:block;height:auto;border-radius:0;background:none;box-shadow:none;overflow:visible}
 .desk .lix__v canvas{height:min(58vw,236px)}
-.chat{display:flex;flex-direction:column;height:auto;margin:0;border-radius:18px}
-.chat__tabs{padding:8px;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
-.chat__tabs button{min-height:44px;font-size:15.5px}.chat__tabs button:last-child{margin-right:36px}
-.chat .chat__log{padding:18px 18px 14px;max-height:52svh}
-.chat__log>.lix__open{font-size:23px;padding:2px 0 4px}
-.chat__q{display:grid;gap:0;padding:0 18px 12px}
-.chat__q button,.chat__q button:nth-child(3){display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:8px 2px;border-radius:0;box-shadow:0 -1px 0 var(--rule);font-size:16.5px}
-.chat__q button::after{content:"";flex:none;width:7px;height:7px;margin-right:5px;border:solid currentColor;border-width:1.4px 1.4px 0 0;transform:rotate(45deg)}
-.chat .lix__f{margin:0 8px 8px}
-.chat .lix__f input{min-width:0;font-size:17px}
 
 /* ---------- questions ---------- */
 .faq{margin-top:var(--gap)}.faq .lix__h{font-size:min(6.1vw,24px);margin-bottom:12px}
@@ -127,7 +117,7 @@ a,button,summary,label,input{touch-action:manipulation}
 .how__cap{text-wrap:pretty}
 
 /* Lix: pick a question or type one; the conversation opens as a sheet */
-.chat .chat__log{max-height:none;overflow:visible}
+
 .scrim{display:block;position:fixed;z-index:69;inset:0;background:rgba(6,14,36,.5);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}.has-ask .scrim{opacity:1;visibility:visible;transition:opacity .35s}
 .has-ask,.has-ask body{overflow:hidden}
 .ask{left:0;right:0;width:auto;top:calc(var(--vt,0px) + 36px);bottom:auto;height:calc(var(--vh,100dvh) - 36px);border-radius:22px 22px 0 0;box-shadow:none;opacity:1;transform:translateY(105%);transition:transform .5s cubic-bezier(.22,.8,.2,1),visibility 0s .5s}
@@ -146,12 +136,12 @@ a,button,summary,label,input{touch-action:manipulation}
 
 /* a press shows at once, and nothing stays lit after the finger has gone */
 @media (hover:none){
-  .chat__q button:hover,.dock__b div button:hover,.ask__c button:hover{background:none;color:#2b4f88}.end__to a:hover{background:none}.end__to a:hover svg{background:rgba(52,93,157,.12);color:var(--azure);transform:none}.btn:hover svg{transform:none}.chat__tabs button:hover{background:none}.chat__tabs [aria-pressed=true]:hover{background:var(--ink)}
+  .dock__b div button:hover,.ask__c button:hover{background:none;color:#2b4f88}.end__to a:hover{background:none}.end__to a:hover svg{background:rgba(52,93,157,.12);color:var(--azure);transform:none}.btn:hover svg{transform:none}
 }
-.btn,.how__b,.loan2__p,.ask__f button,.chat .lix__f button,.nav__menu{transition:transform .2s var(--ease),background .25s,opacity .3s}
-.btn:active,.how__b:active,.loan2__p:active,.ask__f button:active,.chat .lix__f button:active{transform:scale(.95)}
+.btn,.how__b,.loan2__p,.ask__f button,.nav__menu{transition:transform .2s var(--ease),background .25s,opacity .3s}
+.btn:active,.how__b:active,.loan2__p:active,.ask__f button:active{transform:scale(.95)}
 .hero__cta:active::before{background:var(--azure-2)}
-.chat__q button:active,.dock__b div button:active,.ask__c button:active,.end__to a:active,.chat__tabs [aria-pressed=false]:active{background:rgba(52,93,157,.12)}
+.dock__b div button:active,.ask__c button:active,.end__to a:active{background:rgba(52,93,157,.12)}
 .sheet__l a:active,.faq summary:active,.foot__cols a:active,.loan2__a:active{color:var(--azure);opacity:.7}
 @media (max-width:350px){.nav .btn--dark{padding:0 12px;font-size:14px}.nav__logo svg{width:104px}}
 @media (hover:none){.nav .btn--dark:hover{background:var(--ink)}.nav.is-inv .btn--dark:hover{background:var(--paper);color:var(--ink)}.end .btn--light:hover{background:#fff}.end .btn--line:hover{background:none}.sheet .btn--line:hover{background:none;color:var(--ink)}.btn--azure:hover{background:var(--azure)}.notes button:hover b{color:inherit}.notes .is-act button:hover b{color:var(--ink)}.sheet .btn--line:hover svg{color:var(--ink)}}
@@ -163,3 +153,13 @@ a,button,summary,label,input{touch-action:manipulation}
 .how__f:fullscreen video{position:static;height:auto;aspect-ratio:16/9;border-radius:0}
 .how__f:fullscreen .how__start,.how__f:fullscreen .dock{display:none}
 .how__f:fullscreen .how__hit{display:block;inset:0;height:100%}.how__f:fullscreen .how__ui{position:relative;left:auto;right:auto;bottom:auto;margin:0 20px;padding-top:26px}
+
+/* live Lix: a bigger stage to play in, the full width of the screen */
+.desk .lix__v{margin:0 -20px}.desk .lix__v canvas{height:min(84vw,340px)}.desk .lix__poke{border-radius:0}.lix__hint{bottom:8px;font-size:15px}
+.desk .lix__snd{left:14px;bottom:-4px}
+/* Lix's room on a phone: he gets the top of the screen, the chat sits under him */
+/* what he says, straight under him */
+.talk{padding:4px 0 0}.talk__say{flex:none;justify-content:flex-start;min-height:132px}
+.talk__q{margin-bottom:6px;font-size:15.5px}.talk__a{font-size:min(6.9vw,28px)}.talk__a.is-long{font-size:18.5px;line-height:1.4}.talk__ask{margin-top:8px;font-size:17px}
+.talk__p{margin:14px 0 12px}.talk__p button{font-size:16px;min-height:46px}.talk .lix__f input{font-size:17px;min-width:0}
+@media (hover:none){.talk__p.is-warm button:hover{background:rgba(255,255,255,.72);color:#2b4f88}}.talk__p button:active{background:rgba(52,93,157,.14)}

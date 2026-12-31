@@ -161,15 +161,14 @@
     <div class="wrap">
       <header class="lix__head">
         <h2 class="h2">Borrow knowledge from Lix</h2>
-        <p class="lead">He knows Lithium’s docs and can work out a loan for you.</p>
+        <p class="lead">Ask him anything about Lithium.</p>
       </header>
       <div class="desk">
-        <div class="lix__v"><canvas id="lixCv" role="img" aria-label="Lix, Lithium’s robot lynx"></canvas><button type="button" class="lix__poke" id="lixPoke" aria-label="Say hello to Lix"></button></div>
-        <div class="chat">
-          <div class="chat__tabs" id="lixTabs" role="group" aria-label="Topics"></div>
-          <div class="chat__log" id="lixA" role="log" aria-live="polite" tabindex="0" aria-label="Conversation with Lix" data-lenis-prevent></div>
-          <div class="chat__q" id="lixQ"></div>
-          <form class="lix__f" id="lixForm"><input id="lixIn" type="text" maxlength="300" autocomplete="off" aria-label="Ask Lix a question" placeholder="How much can I borrow with 50 LTC?"><button type="submit" aria-label="Ask"><svg><use href="#arr"/></svg></button></form>
+        <div class="lix__v"><canvas id="lixCv" role="img" aria-label="Lix, Lithium’s robot lynx"></canvas><button type="button" class="lix__poke" id="lixPoke" aria-label="Play with Lix"></button><p class="lix__hint" id="lixHint" aria-hidden="true"></p><button type="button" class="lix__snd" id="lixSnd" aria-pressed="false" aria-label="Turn Lix’s sounds on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="x" d="m16 9.5 5 5m0-5-5 5"/></svg></button></div>
+        <div class="talk">
+          <div class="talk__say" id="lixA" role="status" aria-live="polite" aria-label="What Lix says"></div>
+          <div class="talk__p" id="lixQ"></div>
+          <form class="lix__f" id="lixForm"><input id="lixIn" type="text" maxlength="300" autocomplete="off" aria-label="Ask Lix a question" placeholder="Ask Lix"><button type="submit" aria-label="Ask"><svg><use href="#arr"/></svg></button></form>
         </div>
       </div>
       <section class="loan2" id="loan" aria-labelledby="loanH">
@@ -184,7 +183,7 @@
             <div class="loan2__k" aria-hidden="true"><span style="left:60%">60% limit</span><span style="left:70%">70% liquidation</span></div></div>
           <dl><div><dt>Can be liquidated below</dt><dd id="loanP"></dd></div><div><dt>That is a price fall of</dt><dd id="loanF"></dd></div></dl>
         </div>
-        <p class="loan2__n">An example at $43.23 per Litecoin. Interest adds to a loan over time.</p>
+        <p class="loan2__n">An example at <span id="loanN">$43.23</span> per Litecoin. Interest adds to a loan over time.</p>
         <button type="button" class="loan2__a" id="loanAsk">Ask Lix about this loan<svg aria-hidden="true"><use href="#arr"/></svg></button>
       </section>
       <div class="faq">
@@ -253,6 +252,8 @@
 <script src="js/machine.js"></script>
 <script src="js/polish.js"></script>
 <script src="js/lixdocs.js"></script>
+<script src="js/lixlive.js"></script>
+<script src="js/lixmind.js"></script>
 <script src="js/lixchat.js"></script>
 <script src="js/lixlook.js"></script>
 <script src="js/loan.js"></script>
@@ -260,5 +261,6 @@
 <script src="js/how.js"></script>
 <script src="js/lixdock.js"></script>
 <script type="module" src="js/silk.js"></script>
+<script type="module" src="js/lix3d.js"></script>
 </body>
 </html>
